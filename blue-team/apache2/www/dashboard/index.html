@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omni-SOC | Dashboard</title>
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <script src="/assets/js/dashboard.js" defer></script>
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+</head>
+<body>
+
+<header>
+    <div class="brand">OMNI<span>-SOC</span></div>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/dashboard/" aria-current="page">Dashboard</a>
+        <a id="wazuh-link">Wazuh</a>
+        <a href="https://github.com/Omni-SOC/Omni-SOC">GitHub</a>
+    </nav>
+    <span id="api-status">Conectando...</span>
+</header>
+
+<main>
+    <h1>Security Operations Center</h1>
+    <p>Monitorización de la infraestructura en tiempo real</p>
+
+    <div class="metrics">
+        <article class="card">
+            <h2>CPU</h2>
+            <strong id="cpu">--</strong>
+            <progress id="cpu-bar" max="100" value="0"></progress>
+        </article>
+
+        <article class="card">
+            <h2>Memoria RAM</h2>
+            <strong id="ram">--</strong>
+            <progress id="ram-bar" max="100" value="0"></progress>
+        </article>
+
+        <article class="card">
+            <h2>Disco</h2>
+            <strong id="disk">--</strong>
+            <progress id="disk-bar" max="100" value="0"></progress>
+        </article>
+    </div>
+
+    <h2>Estado de los servicios</h2>
+    <div id="services" class="services"></div>
+
+    <h2>Alertas recientes de Suricata</h2>
+    <div class="card table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Protocolo</th>
+                    <th>Alerta</th>
+                    <th>Prioridad</th>
+                </tr>
+            </thead>
+            <tbody id="alerts"></tbody>
+        </table>
+    </div>
+
+    <p id="last-update">Esperando datos...</p>
+</main>
+
+<footer>
+    Omni-SOC | INS Puig Castellar
+</footer>
+
+</body>
+</html>
