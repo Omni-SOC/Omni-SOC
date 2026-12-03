@@ -1,0 +1,38 @@
+---
+- name: Bloquear SSH desde IP restringida
+  community.general.ufw:
+    rule: deny
+    from_ip: 192.168.15.164
+    port: '22'
+    proto: tcp
+    insert: 1
+
+- name: Permitir servicios desde la LAN
+  community.general.ufw:
+    rule: allow
+    from_ip: 192.168.15.0/24
+    port: "{{ item.port }}"
+    proto: "{{ item.proto }}"
+  loop:
+    - { port: '80,443', proto: tcp }
+    - { port: '67', proto: udp }
+    - { port: '1514,1515', proto: tcp }
+    - { port: '22', proto: tcp }
+    - { port: '514', proto: tcp }
+
+- name: Configurar políticas por defecto
+  community.general.ufw:
+    policy: "{{ item.policy }}"
+    direction: "{{ item.direction }}"
+  loop:
+    - { policy: deny, direction: incoming }
+    - { policy: allow, direction: outgoing }
+    - { policy: deny, direction: routed }
+
+- name: Configurar nivel de registro
+  community.general.ufw:
+    logging: medium
+
+- name: Mantener firewall habilitado
+  community.general.ufw:
+    state: enabled

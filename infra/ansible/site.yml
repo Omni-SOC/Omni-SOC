@@ -1,0 +1,11 @@
+---
+- name: Configurar Omni-SOC Server
+  hosts: servers
+  become: true
+
+  vars:
+    admin_ip: 192.168.15.105
+
+  roles:
+    - common
+    - hardening

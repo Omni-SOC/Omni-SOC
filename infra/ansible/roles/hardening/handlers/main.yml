@@ -1,0 +1,22 @@
+---
+- name: Validar configuración SSH
+  ansible.builtin.command: /usr/sbin/sshd -t
+  changed_when: false
+  listen: Validar y recargar SSH
+
+- name: Recargar SSH
+  ansible.builtin.service:
+    name: ssh
+    state: reloaded
+  listen: Validar y recargar SSH
+
+- name: Validar configuración Fail2ban
+  ansible.builtin.command: fail2ban-client -t
+  changed_when: false
+  listen: Validar y reiniciar Fail2ban
+
+- name: Reiniciar Fail2ban
+  ansible.builtin.service:
+    name: fail2ban
+    state: restarted
+  listen: Validar y reiniciar Fail2ban
