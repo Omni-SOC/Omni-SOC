@@ -11,3 +11,4 @@
     - hardening
     - apache2
     - api
+    - rsyslog
