@@ -1,0 +1,14 @@
+[Unit]
+Description=Omni-SOC Monitoring API
+After=network.target
+
+[Service]
+User=ivan
+Group=ivan
+WorkingDirectory=/home/Omni-SOC/monitorizacion/api
+ExecStart=/home/ivan/.venvs/omnisoc-api/bin/python app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

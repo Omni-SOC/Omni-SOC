@@ -9,3 +9,5 @@
   roles:
     - common
     - hardening
+    - apache2
+    - api

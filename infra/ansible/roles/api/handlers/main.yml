@@ -1,0 +1,6 @@
+---
+- name: Reiniciar API
+  ansible.builtin.systemd_service:
+    name: omnisoc-api
+    daemon_reload: true
+    state: restarted

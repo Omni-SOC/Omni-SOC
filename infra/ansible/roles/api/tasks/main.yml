@@ -1,0 +1,83 @@
+---
+- name: Instalar dependencias de Python
+  ansible.builtin.apt:
+    name: python3-venv
+    state: present
+
+- name: Crear directorio de la API
+  ansible.builtin.file:
+    path: /home/Omni-SOC/monitorizacion/api
+    state: directory
+    owner: ivan
+    group: ivan
+    mode: '0755'
+
+- name: Desplegar código de la API
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../monitorizacion/api/"
+    dest: /home/Omni-SOC/monitorizacion/api/
+    owner: ivan
+    group: ivan
+    mode: '0644'
+    directory_mode: '0755'
+  notify: Reiniciar API
+
+- name: Crear directorio de entornos virtuales
+  ansible.builtin.file:
+    path: /home/ivan/.venvs
+    state: directory
+    owner: ivan
+    group: ivan
+    mode: '0755'
+
+- name: Instalar Flask en entorno virtual
+  become_user: ivan
+  ansible.builtin.pip:
+    name: Flask==3.1.3
+    virtualenv: /home/ivan/.venvs/omnisoc-api
+    virtualenv_command: /usr/bin/python3 -m venv
+  notify: Reiniciar API
+
+- name: Crear directorios de scripts
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - /opt/omnisoc
+    - /opt/omnisoc/bin
+
+- name: Instalar script de consulta Docker
+  ansible.builtin.copy:
+    src: docker-status.sh
+    dest: /opt/omnisoc/bin/docker-status.sh
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Configurar permisos del script
+  ansible.builtin.copy:
+    src: omnisoc-api
+    dest: /etc/sudoers.d/omnisoc-api
+    owner: root
+    group: root
+    mode: '0440'
+    validate: '/usr/sbin/visudo -cf %s'
+
+- name: Configurar servicio systemd
+  ansible.builtin.template:
+    src: omnisoc-api.service.j2
+    dest: /etc/systemd/system/omnisoc-api.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reiniciar API
+
+- name: Mantener API activa
+  ansible.builtin.systemd_service:
+    name: omnisoc-api
+    daemon_reload: true
+    enabled: true
+    state: started

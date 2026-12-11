@@ -1,0 +1,1 @@
+ivan ALL=(root) NOPASSWD: /opt/omnisoc/bin/docker-status.sh ""
