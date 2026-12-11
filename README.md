@@ -1,7 +1,7 @@
 <div align="center">
   <img src="blue-team/apache2/www/assets/img/favicon.png" width="145" alt="Logo de Omni-SOC">
   <h1>Omni-SOC</h1>
-  <p><strong>Detect. Protect. Respond.</strong></p>
+  <p><strong>Detect. Protect. Reply.</strong></p>
   <p>Laboratorio de Security Operations Center para la monitorización, detección y respuesta ante incidentes en una infraestructura pyme simulada.</p>
   <p>
     <img alt="ASIR" src="https://img.shields.io/badge/ASIR-Proyecto%20intermodular-2563eb?style=flat-square">
