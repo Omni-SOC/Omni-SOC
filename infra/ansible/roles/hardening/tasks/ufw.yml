@@ -19,6 +19,8 @@
     - { port: '1514,1515', proto: tcp }
     - { port: '22', proto: tcp }
     - { port: '514', proto: tcp }
+    - { port: '53', proto: tcp }
+    - { port: '53', proto: udp }
 
 - name: Configurar políticas por defecto
   community.general.ufw:

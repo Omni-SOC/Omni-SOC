@@ -1,0 +1,46 @@
+---
+- name: Instalar Bind9
+  ansible.builtin.apt:
+    name:
+      - bind9
+      - bind9-utils
+    state: present
+
+- name: Comprobar claves y zonas existentes
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    get_checksum: false
+    get_mime: false
+  loop:
+    - /etc/bind/kea-bind-key.key
+    - /var/lib/bind/db.omnisoc.local
+    - /var/lib/bind/db.15.168.192
+  register: bind_files
+
+- name: Verificar archivos necesarios
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+    fail_msg: "Falta el archivo {{ item.item }}"
+  loop: "{{ bind_files.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Configurar Bind9
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/bind/{{ item }}"
+    owner: root
+    group: bind
+    mode: '0644'
+    backup: true
+  loop:
+    - named.conf.options
+    - named.conf.local
+  notify: Recargar Bind9
+
+- name: Mantener Bind9 activo
+  ansible.builtin.service:
+    name: bind9
+    state: started
+    enabled: true

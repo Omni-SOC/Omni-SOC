@@ -12,3 +12,5 @@
     - apache2
     - api
     - rsyslog
+    - bind9
+    - kea

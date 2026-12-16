@@ -1,0 +1,19 @@
+acl locales {
+    localhost;
+    192.168.15.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+    allow-query { locales; };
+    recursion yes;
+
+    forwarders {
+        1.1.1.1;
+        8.8.8.8;
+    };
+
+    listen-on { any; };
+    listen-on-v6 { any; };
+    dnssec-validation auto;
+};

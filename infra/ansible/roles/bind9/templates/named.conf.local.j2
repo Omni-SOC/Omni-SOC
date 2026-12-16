@@ -1,0 +1,13 @@
+include "/etc/bind/kea-bind-key.key";
+
+zone "omnisoc.local" {
+    type master;
+    file "/var/lib/bind/db.omnisoc.local";
+    allow-update { key "kea-bind-key"; };
+};
+
+zone "15.168.192.in-addr.arpa" {
+    type master;
+    file "/var/lib/bind/db.15.168.192";
+    allow-update { key "kea-bind-key"; };
+};

@@ -1,0 +1,11 @@
+---
+- name: Validar configuración DNS
+  ansible.builtin.command: named-checkconf -z
+  changed_when: false
+  listen: Recargar Bind9
+
+- name: Recargar servicio Bind9
+  ansible.builtin.service:
+    name: bind9
+    state: reloaded
+  listen: Recargar Bind9
